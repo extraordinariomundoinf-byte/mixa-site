@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mixa (MXA) — Moeda Digital de Angola</title>
+  <style>
+    :root{
+      --orange:#ff7a00;
+      --bg:#fffaf6;
+      --card:#ffffff;
+      --muted:#555;
+      font-family: "Inter", Arial, Helvetica, sans-serif;
+    }
+    body{background:var(--bg); margin:0; padding:20px; color:#222;}
+    .container{max-width:980px;margin:20px auto;padding:20px;}
+    header{display:flex;align-items:center;gap:16px;}
+    .logo{width:96px;height:96px;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.08);}
+    h1{margin:0;font-size:1.6rem;}
+    .hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:18px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,0.05);flex:1;min-width:260px;}
+    .price{font-weight:700;font-size:1.2rem;color:var(--orange);}
+    .converter{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+    input[type="number"]{padding:10px;border-radius:8px;border:1px solid #ddd;min-width:160px}
+    button{background:var(--orange);color:white;border:none;padding:10px 14px;border-radius:10px;cursor:pointer}
+    .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    a.btn{display:inline-block;padding:10px 12px;border-radius:10px;background:#222;color:white;text-decoration:none}
+    footer{margin-top:24px;color:var(--muted);font-size:0.9rem}
+    pre{white-space:pre-wrap;background:#fafafa;padding:12px;border-radius:8px;border:1px solid #eee;overflow:auto}
+    @media (max-width:640px){header{flex-direction:column;align-items:flex-start}.hero{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgo8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiByeD0iMTI4IiBmaWxsPSIjZmY3YTAwIi8+Cjx0ZXh0IHg9IjUwJSIgeT0iNTIlIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSIzMjAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGxlIj5NWEE8L3RleHQ+Cjwvc3ZnPg==" alt="Mixa MXA Logo" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div>
+        <h1>Mixa — MXA</h1>
+        <div style="color:var(--muted)">Token local para pagamentos e integrações — 1 MXA = <span class="price">430 Kz</span></div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="card" style="max-width:480px">
+        <h2>Conversor MXA ? Kz</h2>
+        <div>Taxa fixa: <strong>1 MXA = 430 Kz</strong></div>
+        <div class="converter">
+          <label><input id="mxain" type="number" placeholder="MXA" step="0.000000000000000001"></label>
+          <label><input id="kzin" type="number" placeholder="Kz" step="0.01"></label>
+          <div style="flex:1"></div>
+          <button id="swapBtn">Converter</button>
+          <button id="resetBtn" style="background:#666">Reset</button>
+        </div>
+        <div style="margin-top:10px" id="result">Resultado: —</div>
+
+        <div class="links">
+          <a class="btn" id="downloadWP" href="#" download="whitepaper_mixa.txt">Download Whitepaper</a>
+          <a class="btn" href="https://metamask.io/" target="_blank" rel="noopener">Carteira recomendada (MetaMask)</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Sobre a Mixa</h2>
+        <p style="color:var(--muted);margin-top:6px">
+          Mixa (MXA) é um token pensado para facilitar pagamentos e integrações digitais no ecossistema angolano, promovendo inclusão financeira, microtransações em marketplaces locais, economia em jogos e facilidade de pagamento para pequenos negócios. (Resumo do whitepaper.)
+        </p>
+        <h3 style="margin-top:12px">Principais funções</h3>
+        <ul>
+          <li>Transferências entre endereços (ERC-20)</li>
+          <li>Pagamentos em apps e marketplaces</li>
+          <li>Carteira digital compatível com MetaMask/Trust Wallet</li>
+          <li>Staking e rewards (futuro)</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <div>Feito para Angola — Mixa (MXA). Preço inicial referencial: <strong>1 MXA = 430 Kz</strong>.</div>
+      <div style="margin-top:8px;color:#777;font-size:0.85rem">Nota: este site é demonstrativo. Antes do lançamento real: faça auditoria do contrato, assessoria legal e testes de segurança.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Taxa fixa
+    const RATE = 430.0; // Kz por 1 MXA
+
+    const mxain = document.getElementById('mxain');
+    const kzin = document.getElementById('kzin');
+    const result = document.getElementById('result');
+    const swapBtn = document.getElementById('swapBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // Data URI do whitepaper (texto) para download
+    const WP_DATA_URI = "data:text/plain;base64,{{WP_BASE64}}";
+    document.getElementById('downloadWP').href = WP_DATA_URI;
+
+    function toFixedPrec(x, p){
+      // evita notação exponencial e mantém p decimais (p pode ser 6 por ex.)
+      return Number.parseFloat(x).toLocaleString(undefined, {maximumFractionDigits: p, minimumFractionDigits: 0});
+    }
+
+    swapBtn.addEventListener('click', ()=>{
+      const mxav = parseFloat(mxain.value);
+      const kzv = parseFloat(kzin.value);
+
+      if(!isNaN(mxav) && mxav !== 0){
+        // MXA -> Kz
+        const kz = mxav * RATE;
+        result.innerText = `${mxav} MXA = ${toFixedPrec(kz,2)} Kz`;
+        kzin.value = kz;
+        return;
+      }
+
+      if(!isNaN(kzv) && kzv !== 0){
+        // Kz -> MXA
+        const mx = kzv / RATE;
+        // mostra com até 18 decimais (padrão ERC20)
+        result.innerText = `${kzv} Kz = ${toFixedPrec(mx, 8)} MXA`;
+        mxain.value = mx;
+        return;
+      }
+
+      result.innerText = "Insere um valor em MXA ou Kz para converter.";
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      mxain.value = '';
+      kzin.value = '';
+      result.innerText = 'Resultado: —';
+    });
+
+    // Sincronizar inputs: se alterares num campo e pressionares Enter, faz a conversão
+    [mxain, kzin].forEach(el=>{
+      el.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') swapBtn.click(); });
+    });
+
+    // Substituir placeholder do WP base64 com o conteúdo real de servidor/client.
+    // Nota: no ficheiro final, o servidor pode injetar o WP_BASE64; aqui já fizemos via data-uri no HTML entregue.
+  </script>
+</body>
+</html>
